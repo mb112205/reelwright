@@ -2248,13 +2248,13 @@ fn m1_cmd_010_params_schemas_checked_by_python_jsonschema() {
     let script = vectors_dir().join("check_m1_cmd_schemas.py");
     let uv = find_uv().unwrap_or_else(|| {
         panic!(
-            "M1-CMD-010 needs `uv` (set UV=/path/to/uv or put it on PATH) to run: uv run --with jsonschema python3 {} {}",
+            "M1-CMD-010 needs `uv` (set UV=/path/to/uv or put it on PATH) to run: uv run --no-project --with jsonschema {} {}",
             script.display(),
             file.display()
         )
     });
     let output = std::process::Command::new(&uv)
-        .args(["run", "--no-project", "--with", "jsonschema", "python3"])
+        .args(["run", "--no-project", "--with", "jsonschema"])
         .arg(&script)
         .arg(&file)
         .output()

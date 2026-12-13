@@ -117,10 +117,10 @@ Its IDs are three-digit numbers (media 101-103, sequences 201-202, tracks 301-30
 It writes them to `$CARGO_TARGET_TMPDIR/m1_cmd_010_schemas.json` and runs:
 
 ```bash
-uv run --no-project --with jsonschema python3 tests/acceptance/vectors/check_m1_cmd_schemas.py <that file>
+uv run --no-project --with jsonschema tests/acceptance/vectors/check_m1_cmd_schemas.py <that file>
 ```
 
-`check_m1_cmd_schemas.py` uses `jsonschema.Draft202012Validator`. It checks that every schema is a valid 2020-12 schema, that it accepts every accepted call and that it rejects every invalid call. The test finds `uv` from the `UV` environment variable, then `PATH`, then `/opt/homebrew/bin/uv`, and fails with the command to run if `uv` is missing. It was checked with jsonschema 4.26.0.
+uv runs the `.py` file with its own environment's interpreter, so the same command works on Windows, where that environment has `python.exe` but no `python3.exe`. `check_m1_cmd_schemas.py` uses `jsonschema.Draft202012Validator`. It checks that every schema is a valid 2020-12 schema, that it accepts every accepted call and that it rejects every invalid call. The test finds `uv` from the `UV` environment variable, then `PATH`, then `/opt/homebrew/bin/uv`, and fails with the command to run if `uv` is missing. It was checked with jsonschema 4.26.0.
 
 | File | SHA-256 |
 | --- | --- |
