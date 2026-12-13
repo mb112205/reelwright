@@ -59,6 +59,8 @@ jobs:
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
+      # uv (MIT) runs the acceptance tests' independent Python checks, such as jsonschema.
+      - uses: astral-sh/setup-uv@v10
       - name: Format
         run: cargo fmt --all --check
       - name: Lint

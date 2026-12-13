@@ -26,6 +26,51 @@ pub struct Project {
     pub settings: Settings,
     pub media: Vec<Media>,
     pub sequences: Vec<Sequence>,
+    /// The undo history, saved with the project.
+    pub history: History,
+}
+
+/// The undo history: entries before `position` are applied, the rest can be redone.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct History {
+    pub position: usize,
+    pub entries: Vec<HistoryEntry>,
+}
+
+/// One undo step: a command or a transaction.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HistoryEntry {
+    pub label: String,
+    pub author: Author,
+    /// From the state before the step to the state after it.
+    pub forward: Vec<PatchOp>,
+    /// From the state after the step back to the state before it.
+    pub backward: Vec<PatchOp>,
+}
+
+/// Who made a change.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Author {
+    User,
+    Script,
+    Ai,
+}
+
+/// One JSON Patch (RFC 6902) operation on the file's top-level object.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PatchOp {
+    pub op: PatchKind,
+    /// A JSON Pointer, such as `/project/sequences/0`.
+    pub path: String,
+    /// The new value; `None` for `Remove`.
+    pub value: Option<Value>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum PatchKind {
+    Add,
+    Remove,
+    Replace,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -207,6 +252,7 @@ impl Project {
             settings,
             media: Vec::new(),
             sequences: Vec::new(),
+            history: History::default(),
         }
     }
 
@@ -247,6 +293,33 @@ impl Project {
             Problem::Invalid(path, reason) => LoadError::Invalid { path, reason },
         })?;
         Ok(project)
+    }
+
+    /// Check every rule of the format, as saving does.
+    pub fn validate(&self) -> Result<(), SaveError> {
+        self.check().map_err(|p| match p {
+            Problem::NonFinite(path) => SaveError::NonFinite { path },
+            Problem::Invalid(path, reason) => SaveError::Invalid { path, reason },
+        })
+    }
+
+    /// The document as the file's top-level JSON object, without `history`.
+    pub fn document_value(&self) -> Value {
+        j_to_value(&self.encode_document())
+    }
+
+    /// Replace the document with `value` (a top-level object as from [`Project::document_value`]),
+    /// checking every rule. Keeps the history, and never lowers `next_id`.
+    pub fn replace_document(&mut self, value: &Value) -> Result<(), LoadError> {
+        let mut next = read_document(value)?;
+        next.history = self.history.clone();
+        next.next_id = next.next_id.max(self.next_id);
+        next.check().map_err(|p| match p {
+            Problem::NonFinite(path) => load_invalid(path, "not a finite number"),
+            Problem::Invalid(path, reason) => LoadError::Invalid { path, reason },
+        })?;
+        *self = next;
+        Ok(())
     }
 
     /// The canonical file contents. Refuses a project that breaks a rule of the format.
@@ -425,7 +498,7 @@ fn read_document(value: &Value) -> Result<Project, LoadError> {
     let top = as_obj(
         value,
         "",
-        &["format", "schema_version", "next_id", "project"],
+        &["format", "schema_version", "next_id", "project", "history"],
     )?;
     let next_id = top.u64("next_id")?;
     let p = as_obj(
@@ -463,13 +536,98 @@ fn read_document(value: &Value) -> Result<Project, LoadError> {
         .into_iter()
         .map(|(path, v)| read_sequence(v, &path))
         .collect::<Result<_, _>>()?;
+    let history = match top.map.get("history") {
+        None => History::default(),
+        Some(v) => read_history(v, "history")?,
+    };
     Ok(Project {
         next_id,
         name: p.str("name")?,
         settings,
         media,
         sequences,
+        history,
     })
+}
+
+fn read_history(v: &Value, path: &str) -> Result<History, LoadError> {
+    let o = as_obj(v, path, &["position", "entries"])?;
+    let position = usize::try_from(o.u64("position")?)
+        .map_err(|_| load_invalid(o.path("position"), "integer too large"))?;
+    let entries = o
+        .list("entries")?
+        .into_iter()
+        .map(|(epath, ev)| {
+            let e = as_obj(ev, &epath, &["label", "author", "forward", "backward"])?;
+            let author = match e.str("author")?.as_str() {
+                "user" => Author::User,
+                "script" => Author::Script,
+                "ai" => Author::Ai,
+                _ => {
+                    return Err(load_invalid(
+                        e.path("author"),
+                        "expected \"user\", \"script\" or \"ai\"",
+                    ));
+                }
+            };
+            Ok(HistoryEntry {
+                label: e.str("label")?,
+                author,
+                forward: read_patch(&e, "forward")?,
+                backward: read_patch(&e, "backward")?,
+            })
+        })
+        .collect::<Result<Vec<_>, LoadError>>()?;
+    if entries.is_empty() {
+        return Err(load_invalid(
+            o.path("entries"),
+            "a history has at least one entry; leave the history out instead",
+        ));
+    }
+    Ok(History { position, entries })
+}
+
+fn read_patch(entry: &Obj<'_>, key: &str) -> Result<Vec<PatchOp>, LoadError> {
+    entry
+        .list(key)?
+        .into_iter()
+        .map(|(path, v)| {
+            let kind = v.get("op").and_then(Value::as_str);
+            let allowed: &[&str] = if kind == Some("remove") {
+                &["op", "path"]
+            } else {
+                &["op", "path", "value"]
+            };
+            let o = as_obj(v, &path, allowed)?;
+            let op = match o.str("op")?.as_str() {
+                "add" => PatchKind::Add,
+                "remove" => PatchKind::Remove,
+                "replace" => PatchKind::Replace,
+                _ => {
+                    return Err(load_invalid(
+                        o.path("op"),
+                        "expected \"add\", \"remove\" or \"replace\"",
+                    ));
+                }
+            };
+            let pointer = o.str("path")?;
+            if !pointer.starts_with('/') {
+                return Err(load_invalid(
+                    o.path("path"),
+                    "expected a JSON Pointer starting with /",
+                ));
+            }
+            let value = match op {
+                PatchKind::Remove => None,
+                _ => Some(o.get("value")?.clone()),
+            };
+            Ok(PatchOp {
+                op,
+                path: pointer,
+                value,
+            })
+        })
+        .collect()
 }
 
 fn read_media(v: &Value, path: &str) -> Result<Media, LoadError> {
@@ -798,6 +956,12 @@ impl Project {
                 )?;
             }
         }
+        if self.history.position > self.history.entries.len() {
+            return Err(invalid(
+                "history.position",
+                "greater than the number of entries",
+            ));
+        }
         Ok(())
     }
 }
@@ -1079,6 +1243,16 @@ fn text(s: &str) -> J {
 
 impl Project {
     fn encode(&self) -> J {
+        let mut doc = self.encode_document();
+        if !self.history.entries.is_empty()
+            && let J::Obj(fields) = &mut doc
+        {
+            fields.push(("history".to_owned(), encode_history(&self.history)));
+        }
+        doc
+    }
+
+    fn encode_document(&self) -> J {
         let s = &self.settings;
         J::obj(vec![
             ("format", text(FORMAT)),
@@ -1285,6 +1459,98 @@ fn encode_key(k: &Keyframe) -> J {
         }
     }
     J::obj(fields)
+}
+
+fn encode_history(h: &History) -> J {
+    let patch = |ops: &[PatchOp]| {
+        J::Arr(
+            ops.iter()
+                .map(|op| {
+                    let kind = match op.op {
+                        PatchKind::Add => "add",
+                        PatchKind::Remove => "remove",
+                        PatchKind::Replace => "replace",
+                    };
+                    let mut fields = vec![("op", text(kind)), ("path", text(&op.path))];
+                    if let Some(v) = &op.value {
+                        fields.push(("value", value_to_j(v)));
+                    }
+                    J::obj(fields)
+                })
+                .collect(),
+        )
+    };
+    J::obj(vec![
+        ("position", J::Int(h.position as i128)),
+        (
+            "entries",
+            J::Arr(
+                h.entries
+                    .iter()
+                    .map(|e| {
+                        J::obj(vec![
+                            ("label", text(&e.label)),
+                            (
+                                "author",
+                                text(match e.author {
+                                    Author::User => "user",
+                                    Author::Script => "script",
+                                    Author::Ai => "ai",
+                                }),
+                            ),
+                            ("forward", patch(&e.forward)),
+                            ("backward", patch(&e.backward)),
+                        ])
+                    })
+                    .collect(),
+            ),
+        ),
+    ])
+}
+
+/// A parsed JSON value in the canonical encoding: object keys sorted by code point.
+fn value_to_j(v: &Value) -> J {
+    match v {
+        Value::Null => J::Null,
+        Value::Bool(b) => J::Bool(*b),
+        Value::Number(n) => match (n.as_i64(), n.as_u64()) {
+            (Some(i), _) => J::Int(i as i128),
+            (_, Some(u)) => J::Int(u as i128),
+            _ => J::Real(n.as_f64().unwrap_or(0.0)),
+        },
+        Value::String(s) => J::Str(s.clone()),
+        Value::Array(items) => J::Arr(items.iter().map(value_to_j).collect()),
+        Value::Object(map) => {
+            let mut fields: Vec<(String, J)> = map
+                .iter()
+                .map(|(k, v)| (k.clone(), value_to_j(v)))
+                .collect();
+            fields.sort_by(|a, b| a.0.cmp(&b.0));
+            J::Obj(fields)
+        }
+    }
+}
+
+/// The inverse of [`value_to_j`]: integers stay integers and reals stay reals.
+fn j_to_value(j: &J) -> Value {
+    match j {
+        J::Null => Value::Null,
+        J::Bool(b) => Value::Bool(*b),
+        J::Int(i) => match (i64::try_from(*i), u64::try_from(*i)) {
+            (Ok(v), _) => Value::from(v),
+            (_, Ok(v)) => Value::from(v),
+            _ => Value::Null,
+        },
+        J::Real(x) => serde_json::Number::from_f64(*x).map_or(Value::Null, Value::Number),
+        J::Str(s) => Value::String(s.clone()),
+        J::Arr(items) => Value::Array(items.iter().map(j_to_value).collect()),
+        J::Obj(fields) => Value::Object(
+            fields
+                .iter()
+                .map(|(k, v)| (k.clone(), j_to_value(v)))
+                .collect(),
+        ),
+    }
 }
 
 #[cfg(test)]

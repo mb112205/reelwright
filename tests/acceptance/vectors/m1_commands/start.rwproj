@@ -1,0 +1,195 @@
+{
+  "format": "reelwright-project",
+  "schema_version": 1,
+  "next_id": 700,
+  "project": {
+    "name": "Commands start",
+    "settings": {
+      "frame_rate": "24000/1001",
+      "width": 1920,
+      "height": 1080,
+      "sample_rate": 48000,
+      "working_color_space": "ACEScg",
+      "output_color_space": "Rec.1886 Rec.709 - Display"
+    },
+    "media": [
+      {
+        "id": 101,
+        "name": "a.mov",
+        "path": "/media/a.mov",
+        "duration": "60",
+        "frame_rate": "24000/1001",
+        "color_space": "S-Log3 S-Gamut3.Cine"
+      },
+      {
+        "id": 102,
+        "name": "b.wav",
+        "path": "/media/b.wav",
+        "duration": "30",
+        "frame_rate": "25",
+        "color_space": null
+      },
+      {
+        "id": 103,
+        "name": "unused.mov",
+        "path": "/media/unused.mov",
+        "duration": "10",
+        "frame_rate": "24",
+        "color_space": null
+      }
+    ],
+    "sequences": [
+      {
+        "id": 201,
+        "name": "Edit",
+        "frame_rate": "24000/1001",
+        "width": 1920,
+        "height": 1080,
+        "tracks": [
+          {
+            "id": 301,
+            "kind": "video",
+            "name": "V1",
+            "muted": false,
+            "solo": false,
+            "locked": false,
+            "clips": [
+              {
+                "id": 401,
+                "media": 101,
+                "start": "0",
+                "source_in": "10",
+                "duration": "20",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [
+                    {
+                      "id": 501,
+                      "kind": "core.primaries@1",
+                      "enabled": true,
+                      "params": {
+                        "exposure": {
+                          "type": "float",
+                          "value": 0.5
+                        }
+                      }
+                    },
+                    {
+                      "id": 502,
+                      "kind": "core.blur@1",
+                      "enabled": true,
+                      "params": {
+                        "radius": {
+                          "type": "float",
+                          "value": 2.0
+                        }
+                      }
+                    }
+                  ],
+                  "connections": [
+                    {
+                      "from": 501,
+                      "to": 502,
+                      "input": 0
+                    }
+                  ],
+                  "output": 502
+                }
+              },
+              {
+                "id": 402,
+                "media": 101,
+                "start": "20",
+                "source_in": "0",
+                "duration": "5",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [],
+                  "connections": [],
+                  "output": null
+                }
+              }
+            ],
+            "transitions": [
+              {
+                "id": 601,
+                "kind": "dissolve",
+                "from_clip": 401,
+                "to_clip": 402,
+                "duration": "1"
+              }
+            ]
+          },
+          {
+            "id": 302,
+            "kind": "audio",
+            "name": "A1",
+            "muted": false,
+            "solo": false,
+            "locked": false,
+            "clips": [
+              {
+                "id": 403,
+                "media": 102,
+                "start": "0",
+                "source_in": "0",
+                "duration": "30",
+                "gain_db": {
+                  "type": "float",
+                  "value": -3.0
+                },
+                "graph": {
+                  "nodes": [],
+                  "connections": [],
+                  "output": null
+                }
+              }
+            ],
+            "transitions": []
+          },
+          {
+            "id": 303,
+            "kind": "video",
+            "name": "Locked",
+            "muted": false,
+            "solo": false,
+            "locked": true,
+            "clips": [
+              {
+                "id": 404,
+                "media": 102,
+                "start": "0",
+                "source_in": "25",
+                "duration": "5",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [],
+                  "connections": [],
+                  "output": null
+                }
+              }
+            ],
+            "transitions": []
+          }
+        ]
+      },
+      {
+        "id": 202,
+        "name": "Empty",
+        "frame_rate": "25",
+        "width": 1280,
+        "height": 720,
+        "tracks": []
+      }
+    ]
+  }
+}
