@@ -1,0 +1,11 @@
+[package]
+name = "reelwright-engine-color"
+description = "Color management: OpenColorIO integration, grading nodes and scope statistics."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,10 @@
+ΔE2000 self-check: 16 Sharma (2005) pairs, worst error 4.1e-5
+GPU: Apple M5 Pro (Metal)
+slog3_to_acescg      S-Log3 S-Gamut3 -> ACEScg                        patches= 729 max|Δ|=1.14e-4 meanΔE=0.00006 maxΔE=0.00121 (patch 699) PASS
+applelog_to_acescg   Apple Log -> ACEScg                              patches= 729 max|Δ|=9.54e-7 meanΔE=0.00000 maxΔE=0.00003 (patch 728) PASS
+logc4_to_acescct     ARRI LogC4 -> ACEScct                            patches= 729 max|Δ|=2.90e-3 meanΔE=0.00030 maxΔE=0.00294 (patch 170) PASS
+acescg_sdr709        ACEScg -> Rec.1886 Rec.709 - Display / ACES 2.0 - SDR 100 nits (Rec.709) patches= 745 max|Δ|=2.26e-5 meanΔE=0.00023 maxΔE=0.00107 (patch 557) PASS
+slog3_sdr709         S-Log3 S-Gamut3 -> Rec.1886 Rec.709 - Display / ACES 2.0 - SDR 100 nits (Rec.709) patches= 729 max|Δ|=8.17e-6 meanΔE=0.00039 maxΔE=0.00128 (patch 476) PASS
+acescg_hdr1000pq     ACEScg -> Rec.2100-PQ - Display / ACES 2.0 - HDR 1000 nits (P3 D65) patches= 745 max|Δ|=7.15e-7 meanΔE=0.00006 maxΔE=0.00058 (patch 647) PASS
+UHD 3840x2160 ACES 2.0 SDR: median 1.601 ms per frame over 20 runs (GPU dispatch + wait, no transfer)
+overall: PASS

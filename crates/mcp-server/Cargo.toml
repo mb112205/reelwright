@@ -1,0 +1,11 @@
+[package]
+name = "reelwright-mcp-server"
+description = "MCP server exposing the command bus and queries to AI operators."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

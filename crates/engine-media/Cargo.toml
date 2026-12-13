@@ -1,0 +1,11 @@
+[package]
+name = "reelwright-engine-media"
+description = "Media I/O: FFmpeg and OS codec backends, decode pool, seek index and export."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

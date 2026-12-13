@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(tests/acceptance/**)",
+      "Write(tests/acceptance/**)",
+      "Edit(tests/golden/**)",
+      "Write(tests/golden/**)",
+      "Edit(tests/thresholds/**)",
+      "Write(tests/thresholds/**)",
+      "Edit(scripts/check-protected-tests.sh)",
+      "Write(scripts/check-protected-tests.sh)",
+      "Edit(.github/CODEOWNERS)",
+      "Write(.github/CODEOWNERS)"
+    ]
+  }
+}

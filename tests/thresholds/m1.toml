@@ -1,0 +1,12 @@
+# Owner-approved tolerances. Changing a value is a protected change.
+
+[color]
+rec709_round_trip_mean_delta_e2000 = 0.5     # M1-COLOR-001
+log_to_709_max_delta_e2000 = 1.0             # M1-COLOR-002
+ocio_gpu_vs_cpu_max_delta_e2000 = 0.5        # M0-EXP-001
+
+[audio]
+integrated_loudness_tolerance_lu = 0.1       # M1-AUDIO-001
+
+[render]
+golden_min_ssim = 0.995                      # M1-RENDER-001

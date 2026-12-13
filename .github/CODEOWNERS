@@ -1,0 +1,9 @@
+# Protected paths need the project owner's review.
+# Enable "Require review from Code Owners" in the main branch protection rules.
+
+/tests/acceptance/                  @mb112205
+/tests/golden/                      @mb112205
+/tests/thresholds/                  @mb112205
+/scripts/check-protected-tests.sh   @mb112205
+/.github/                           @mb112205
+/docs/decisions/                    @mb112205

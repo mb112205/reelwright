@@ -1,0 +1,22 @@
+[package]
+name = "ocio-gpu-experiment"
+description = "M0-EXP-001: run OpenColorIO's GPU shaders through naga + wgpu and compare against OCIO's CPU output."
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+# Standalone: experiments are never part of the main workspace.
+[workspace]
+
+[dependencies]
+# All MIT OR Apache-2.0.
+wgpu = "31.0.1"
+naga = { version = "31.0.1", features = ["glsl-in", "wgsl-out"] }
+pollster = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bytemuck = "1"
+
+[profile.dev]
+opt-level = 1

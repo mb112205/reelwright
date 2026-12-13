@@ -1,0 +1,11 @@
+[package]
+name = "reelwright-platform"
+description = "Platform layer: traits for GPU surfaces, hardware codecs, ML and audio I/O, plus per-OS implementations."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

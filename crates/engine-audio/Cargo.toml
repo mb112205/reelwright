@@ -1,0 +1,11 @@
+[package]
+name = "reelwright-engine-audio"
+description = "Audio: decode, mixdown, EBU R128 loudness and audio export."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

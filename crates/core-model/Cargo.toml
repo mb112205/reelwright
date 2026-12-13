@@ -1,0 +1,11 @@
+[package]
+name = "reelwright-core-model"
+description = "Project document: typed model, stable IDs, rational time, parameters, schema and migrations."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
