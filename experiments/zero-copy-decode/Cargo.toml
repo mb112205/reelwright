@@ -1,0 +1,25 @@
+[package]
+name = "zero-copy-decode-experiment"
+description = "M0-EXP-002: VideoToolbox-decoded ProRes frames into wgpu textures without CPU copies."
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+# Standalone: experiments are never part of the main workspace.
+[workspace]
+
+[dependencies]
+# wgpu, pollster, bytemuck: MIT OR Apache-2.0. objc2 crates: MIT or Zlib OR Apache-2.0 OR MIT.
+wgpu = "31.0.1"
+pollster = "0.4"
+bytemuck = "1"
+objc2 = "0.6.5"
+objc2-foundation = "0.3.2"
+objc2-core-foundation = "0.3.2"
+objc2-av-foundation = { version = "0.3.2", features = ["objc2-core-media"] }
+objc2-core-media = "0.3.2"
+objc2-core-video = { version = "0.3.2", features = ["objc2-io-surface", "objc2-metal"] }
+objc2-io-surface = "0.3.2"
+objc2-metal = { version = "0.3.2", features = ["objc2-io-surface"] }
+libc = "0.2"
