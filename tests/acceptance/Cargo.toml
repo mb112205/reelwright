@@ -1,0 +1,13 @@
+[package]
+name = "reelwright-acceptance"
+version = "0.0.1"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+description = "Blind acceptance tests written from docs/requirements/"
+
+[dependencies]
+reelwright-core-model = { path = "../../crates/core-model" }
+
+[dev-dependencies]
+serde_json = "1"   # MIT OR Apache-2.0

@@ -1,3 +1,6 @@
 //! Project document: typed model, stable IDs, rational time, parameters, schema and migrations.
 //!
-//! Placeholder for M1. See the M1 spec deliverables for this crate.
+//! M1 build step 2 so far: exact rational time ([`time`]) and keyframe curves ([`keyframe`]).
+
+pub mod keyframe;
+pub mod time;
