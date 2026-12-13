@@ -1,0 +1,4 @@
+# Test vectors and fixtures are compared byte for byte: never convert their line endings.
+tests/acceptance/vectors/** -text
+tests/golden/** -text
+*.rwproj -text
