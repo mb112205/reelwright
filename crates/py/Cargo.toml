@@ -1,0 +1,11 @@
+[package]
+name = "reelwright-py"
+description = "Python bindings for commands and queries (PyO3 is added when the bindings are built)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,5 @@
+# Owner-approved tolerances for rational time and keyframes. Changing a value is a protected change.
+
+[keyframe]
+# M1-TIME-015: |evaluated - reference| <= this × |later key value - earlier key value| on a Bezier segment.
+bezier_max_error_fraction_of_segment_range = 1e-9
