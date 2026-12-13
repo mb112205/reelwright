@@ -1,0 +1,6 @@
+/renderer/target
+/build
+/out/*.png
+/out/*.csv
+/out/stderr.txt
+/out/stdout.txt

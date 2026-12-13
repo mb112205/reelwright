@@ -1,0 +1,22 @@
+# M0-EXP-003 measurements
+
+- Qt 6.12.1, Metal, render loop: default
+- Screen: Built-in Retina Display, 3472x2266 px, DPR 2, refresh 120 Hz
+- Same MTLDevice for Qt and wgpu: yes
+- Source frames: 3840x2160 RGBA16F rendered by wgpu each frame
+- Mean CPU time in rw_viewer_frame: 253.0 us
+
+| Phase | Item size (px) | Qt frames | Seconds | Frames/s | Median interval ms | p99 ms | Max ms | > 1.5 refresh | > 2.5 refresh | Repeated wgpu frames | Skipped wgpu frames |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| steady | 3332x2000 | 1485 | 12.36 | 120.0 | 8.32 | 9.66 | 9.89 | 0 | 0 | 0 | 0 |
+| resize | varying | 1426 | 8.00 | 178.2 | 5.31 | 11.51 | 15.02 | 10 | 0 | 44 | 13 |
+
+## Captured frames (decoded from the image, not the log)
+
+| Capture | Image size | Frame logged as shown | Frame decoded from pixels | Corners filled | Result |
+| --- | --- | --- | --- | --- | --- |
+| `out/capture0.png` | 3332x2000 | 3147 | 3147 | yes | ok |
+| `out/capture1.png` | 1666x1000 | 3195 | 3195 | yes | ok |
+| `out/capture2.png` | 3332x2000 | 3245 | 3245 | yes | ok |
+
+Capture failures: 0
