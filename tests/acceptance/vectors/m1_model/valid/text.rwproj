@@ -1,0 +1,202 @@
+{
+  "format": "reelwright-project",
+  "schema_version": 1,
+  "next_id": 16,
+  "project": {
+    "name": "line\nbreak\r\ntab\tform\fback\b",
+    "settings": {
+      "frame_rate": "24",
+      "width": 8,
+      "height": 8,
+      "sample_rate": 48000,
+      "working_color_space": "quote \" and backslash \\ and slash /",
+      "output_color_space": "esc \u001b[0m bell \u0007 nul \u0000 del "
+    },
+    "media": [
+      {
+        "id": 1,
+        "name": "",
+        "path": "/p/",
+        "duration": "1",
+        "frame_rate": "24",
+        "color_space": null
+      },
+      {
+        "id": 2,
+        "name": "plain",
+        "path": "/p/plain",
+        "duration": "1",
+        "frame_rate": "24",
+        "color_space": "plain"
+      },
+      {
+        "id": 3,
+        "name": "Café ✂ «déjà vu» 日本語 עברית",
+        "path": "/p/Café ✂ «déjà vu» 日本語 עברית",
+        "duration": "1",
+        "frame_rate": "24",
+        "color_space": null
+      },
+      {
+        "id": 4,
+        "name": "🎬🎞️👩🏽‍💻 🇯🇵",
+        "path": "/p/🎬🎞️👩🏽‍💻 🇯🇵",
+        "duration": "1",
+        "frame_rate": "24",
+        "color_space": "🎬🎞️👩🏽‍💻 🇯🇵"
+      },
+      {
+        "id": 5,
+        "name": "quote \" and backslash \\ and slash /",
+        "path": "/p/quote \" and backslash \\ and slash /",
+        "duration": "1",
+        "frame_rate": "24",
+        "color_space": null
+      },
+      {
+        "id": 6,
+        "name": "controls: \u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f",
+        "path": "/p/controls: \u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f",
+        "duration": "1",
+        "frame_rate": "24",
+        "color_space": "controls: \u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f"
+      },
+      {
+        "id": 7,
+        "name": "esc \u001b[0m bell \u0007 nul \u0000 del ",
+        "path": "/p/esc \u001b[0m bell \u0007 nul \u0000 del ",
+        "duration": "1",
+        "frame_rate": "24",
+        "color_space": null
+      },
+      {
+        "id": 8,
+        "name": "line\nbreak\r\ntab\tform\fback\b",
+        "path": "/p/line\nbreak\r\ntab\tform\fback\b",
+        "duration": "1",
+        "frame_rate": "24",
+        "color_space": "line\nbreak\r\ntab\tform\fback\b"
+      },
+      {
+        "id": 9,
+        "name": "separators     nbsp   bom ﻿",
+        "path": "/p/separators     nbsp   bom ﻿",
+        "duration": "1",
+        "frame_rate": "24",
+        "color_space": null
+      },
+      {
+        "id": 10,
+        "name": "astral 𝄞 𐐷 and BMP high ￿ �",
+        "path": "/p/astral 𝄞 𐐷 and BMP high ￿ �",
+        "duration": "1",
+        "frame_rate": "24",
+        "color_space": "astral 𝄞 𐐷 and BMP high ￿ �"
+      }
+    ],
+    "sequences": [
+      {
+        "id": 15,
+        "name": "Café ✂ «déjà vu» 日本語 עברית",
+        "frame_rate": "24",
+        "width": 8,
+        "height": 8,
+        "tracks": [
+          {
+            "id": 13,
+            "kind": "video",
+            "name": "controls: \u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f",
+            "muted": false,
+            "solo": false,
+            "locked": false,
+            "clips": [
+              {
+                "id": 12,
+                "media": 1,
+                "start": "0",
+                "source_in": "0",
+                "duration": "1",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [
+                    {
+                      "id": 11,
+                      "kind": "test.text@1 «ü»",
+                      "enabled": true,
+                      "params": {
+                        "Z": {
+                          "type": "text",
+                          "value": ""
+                        },
+                        "a": {
+                          "type": "text",
+                          "value": "plain"
+                        },
+                        "a b": {
+                          "type": "text",
+                          "value": "line\nbreak\r\ntab\tform\fback\b"
+                        },
+                        "a\"q": {
+                          "type": "text",
+                          "value": "separators     nbsp   bom ﻿"
+                        },
+                        "a\\b": {
+                          "type": "text",
+                          "value": "astral 𝄞 𐐷 and BMP high ￿ �"
+                        },
+                        "tab\tkey": {
+                          "type": "text",
+                          "value": ""
+                        },
+                        "ä": {
+                          "type": "text",
+                          "value": "🎬🎞️👩🏽‍💻 🇯🇵"
+                        },
+                        "é": {
+                          "type": "text",
+                          "value": "Café ✂ «déjà vu» 日本語 עברית"
+                        },
+                        "é́": {
+                          "type": "text",
+                          "value": "esc \u001b[0m bell \u0007 nul \u0000 del "
+                        },
+                        "日本": {
+                          "type": "text",
+                          "value": "plain"
+                        },
+                        "Ａ": {
+                          "type": "text",
+                          "value": "controls: \u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f"
+                        },
+                        "😀": {
+                          "type": "text",
+                          "value": "quote \" and backslash \\ and slash /"
+                        }
+                      }
+                    }
+                  ],
+                  "connections": [],
+                  "output": null
+                }
+              }
+            ],
+            "transitions": []
+          },
+          {
+            "id": 14,
+            "kind": "audio",
+            "name": "🎬🎞️👩🏽‍💻 🇯🇵",
+            "muted": false,
+            "solo": false,
+            "locked": false,
+            "clips": [],
+            "transitions": []
+          }
+        ]
+      }
+    ]
+  }
+}

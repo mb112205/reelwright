@@ -51,6 +51,9 @@ version = "0.0.1"
 [[package]]
 name = "reelwright-core-model"
 version = "0.0.1"
+dependencies = [
+ "serde_json",
+]
 
 [[package]]
 name = "reelwright-engine-audio"

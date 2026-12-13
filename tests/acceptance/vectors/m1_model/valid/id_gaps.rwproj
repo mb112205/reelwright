@@ -1,0 +1,64 @@
+{
+  "format": "reelwright-project",
+  "schema_version": 1,
+  "next_id": 1000,
+  "project": {
+    "name": "gaps",
+    "settings": {
+      "frame_rate": "24",
+      "width": 2,
+      "height": 2,
+      "sample_rate": 48000,
+      "working_color_space": "x",
+      "output_color_space": "y"
+    },
+    "media": [
+      {
+        "id": 5,
+        "name": "m",
+        "path": "m",
+        "duration": "10",
+        "frame_rate": "24",
+        "color_space": null
+      }
+    ],
+    "sequences": [
+      {
+        "id": 999,
+        "name": "s",
+        "frame_rate": "24",
+        "width": 2,
+        "height": 2,
+        "tracks": [
+          {
+            "id": 42,
+            "kind": "video",
+            "name": "v",
+            "muted": false,
+            "solo": false,
+            "locked": false,
+            "clips": [
+              {
+                "id": 17,
+                "media": 5,
+                "start": "0",
+                "source_in": "0",
+                "duration": "1",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [],
+                  "connections": [],
+                  "output": null
+                }
+              }
+            ],
+            "transitions": []
+          }
+        ]
+      }
+    ]
+  }
+}

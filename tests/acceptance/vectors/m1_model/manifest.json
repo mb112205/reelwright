@@ -1,0 +1,874 @@
+{
+ "generator": "gen_m1_model.py",
+ "valid": [
+  {
+   "file": "valid/minimal.rwproj",
+   "next_id": 1
+  },
+  {
+   "file": "valid/empty_lists.rwproj",
+   "next_id": 9
+  },
+  {
+   "file": "valid/full.rwproj",
+   "next_id": 105
+  },
+  {
+   "file": "valid/reals.rwproj",
+   "next_id": 6
+  },
+  {
+   "file": "valid/text.rwproj",
+   "next_id": 16
+  },
+  {
+   "file": "valid/rationals.rwproj",
+   "next_id": 7
+  },
+  {
+   "file": "valid/id_gaps.rwproj",
+   "next_id": 1000
+  },
+  {
+   "file": "valid/api_template.rwproj",
+   "next_id": 5
+  },
+  {
+   "file": "valid/api_built.rwproj",
+   "next_id": 13
+  },
+  {
+   "file": "valid/api_empty.rwproj",
+   "next_id": 1
+  },
+  {
+   "file": "valid/api_values.rwproj",
+   "next_id": 13
+  }
+ ],
+ "invalid": [
+  {
+   "file": "invalid/parse_trailing_comma.rwproj",
+   "rule": "invalid JSON",
+   "error": "Parse",
+   "paths": []
+  },
+  {
+   "file": "invalid/parse_truncated.rwproj",
+   "rule": "invalid JSON",
+   "error": "Parse",
+   "paths": []
+  },
+  {
+   "file": "invalid/parse_empty.rwproj",
+   "rule": "invalid JSON",
+   "error": "Parse",
+   "paths": []
+  },
+  {
+   "file": "invalid/parse_raw_control_char_in_string.rwproj",
+   "rule": "invalid JSON",
+   "error": "Parse",
+   "paths": []
+  },
+  {
+   "file": "invalid/parse_bad_escape.rwproj",
+   "rule": "invalid JSON",
+   "error": "Parse",
+   "paths": []
+  },
+  {
+   "file": "invalid/parse_single_quotes.rwproj",
+   "rule": "invalid JSON",
+   "error": "Parse",
+   "paths": []
+  },
+  {
+   "file": "invalid/parse_nan_literal.rwproj",
+   "rule": "invalid JSON",
+   "error": "Parse",
+   "paths": []
+  },
+  {
+   "file": "invalid/parse_two_documents.rwproj",
+   "rule": "invalid JSON",
+   "error": "Parse",
+   "paths": []
+  },
+  {
+   "file": "invalid/missing_key_clip_duration.rwproj",
+   "rule": "missing key",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[1].duration",
+    "project.sequences[0].tracks[0].clips[1]"
+   ]
+  },
+  {
+   "file": "invalid/missing_key_settings_sample_rate.rwproj",
+   "rule": "missing key",
+   "error": "Invalid",
+   "paths": [
+    "project.settings.sample_rate",
+    "project.settings"
+   ]
+  },
+  {
+   "file": "invalid/missing_key_next_id.rwproj",
+   "rule": "missing key",
+   "error": "Invalid",
+   "paths": [
+    "next_id"
+   ]
+  },
+  {
+   "file": "invalid/missing_key_bezier_handles.rwproj",
+   "rule": "missing key",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[1].handles",
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[1]"
+   ]
+  },
+  {
+   "file": "invalid/missing_key_media_color_space_null.rwproj",
+   "rule": "missing key",
+   "error": "Invalid",
+   "paths": [
+    "project.media[0].color_space",
+    "project.media[0]"
+   ]
+  },
+  {
+   "file": "invalid/missing_key_graph_output_null.rwproj",
+   "rule": "missing key",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[1].graph.output",
+    "project.sequences[0].tracks[0].clips[1].graph"
+   ]
+  },
+  {
+   "file": "invalid/missing_key_param_type.rwproj",
+   "rule": "missing key",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.amount.type",
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.amount"
+   ]
+  },
+  {
+   "file": "invalid/unknown_key_track.rwproj",
+   "rule": "unknown key",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].colour"
+   ]
+  },
+  {
+   "file": "invalid/unknown_key_top_level.rwproj",
+   "rule": "unknown key",
+   "error": "Invalid",
+   "paths": [
+    "extra"
+   ]
+  },
+  {
+   "file": "invalid/unknown_key_handles_on_linear_key.rwproj",
+   "rule": "unknown key",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[0].handles"
+   ]
+  },
+  {
+   "file": "invalid/unknown_key_value_and_curve.rwproj",
+   "rule": "unknown key",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.amount.curve",
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.amount"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_width_string.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.settings.width"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_muted_string.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].muted"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_id_string.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[1].clips[0].id"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_id_float.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[1].clips[0].id"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_id_negative.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[1].clips[0].id"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_rational_as_number.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].start"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_real_as_string.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.amount.value"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_int_param_real.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[1].params.steps.value"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_bool_param_int.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.invert.value"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_text_param_null.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.label.value"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_track_name_null.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].name"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_node_enabled_string.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].enabled"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_clips_object.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[1].clips"
+   ]
+  },
+  {
+   "file": "invalid/wrong_type_next_id_string.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "next_id"
+   ]
+  },
+  {
+   "file": "invalid/wrong_value_track_kind.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].kind"
+   ]
+  },
+  {
+   "file": "invalid/wrong_value_interpolation.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[0].interpolation"
+   ]
+  },
+  {
+   "file": "invalid/wrong_value_param_type.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.amount.type",
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.amount"
+   ]
+  },
+  {
+   "file": "invalid/wrong_value_transition_kind.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].transitions[0].kind"
+   ]
+  },
+  {
+   "file": "invalid/wrong_length_handles.rwproj",
+   "rule": "wrong type",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[1].handles"
+   ]
+  },
+  {
+   "file": "invalid/rational_not_lowest_terms.rwproj",
+   "rule": "rational",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].duration"
+   ]
+  },
+  {
+   "file": "invalid/rational_not_lowest_terms_fraction.rwproj",
+   "rule": "rational",
+   "error": "Invalid",
+   "paths": [
+    "project.media[0].frame_rate"
+   ]
+  },
+  {
+   "file": "invalid/rational_zero_denominator.rwproj",
+   "rule": "rational",
+   "error": "Invalid",
+   "paths": [
+    "project.media[0].frame_rate"
+   ]
+  },
+  {
+   "file": "invalid/rational_negative_denominator.rwproj",
+   "rule": "rational",
+   "error": "Invalid",
+   "paths": [
+    "project.media[0].frame_rate"
+   ]
+  },
+  {
+   "file": "invalid/rational_numerator_too_big.rwproj",
+   "rule": "rational",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[2].time"
+   ]
+  },
+  {
+   "file": "invalid/rational_numerator_too_small.rwproj",
+   "rule": "rational",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[0].time"
+   ]
+  },
+  {
+   "file": "invalid/rational_denominator_too_big.rwproj",
+   "rule": "rational",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[0].time"
+   ]
+  },
+  {
+   "file": "invalid/rational_decimal_text.rwproj",
+   "rule": "rational",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].start"
+   ]
+  },
+  {
+   "file": "invalid/rational_garbage.rwproj",
+   "rule": "rational",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[1].duration"
+   ]
+  },
+  {
+   "file": "invalid/duplicate_id_same_kind.rwproj",
+   "rule": "duplicate IDs",
+   "error": "Invalid",
+   "paths": [
+    "project.media[1].id",
+    "project.media[0].id"
+   ]
+  },
+  {
+   "file": "invalid/duplicate_id_across_kinds.rwproj",
+   "rule": "duplicate IDs",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[1].id",
+    "project.sequences[0].tracks[0].id"
+   ]
+  },
+  {
+   "file": "invalid/id_equal_to_next_id.rwproj",
+   "rule": "ID >= next_id",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[1].clips[0].id",
+    "next_id"
+   ]
+  },
+  {
+   "file": "invalid/id_above_next_id.rwproj",
+   "rule": "ID >= next_id",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[1].clips[0].id",
+    "next_id"
+   ]
+  },
+  {
+   "file": "invalid/id_zero.rwproj",
+   "rule": "IDs are positive",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[1].clips[0].id"
+   ]
+  },
+  {
+   "file": "invalid/missing_ref_clip_media.rwproj",
+   "rule": "missing reference",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[2].media"
+   ]
+  },
+  {
+   "file": "invalid/missing_ref_transition_to_clip.rwproj",
+   "rule": "missing reference",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].transitions[0].to_clip"
+   ]
+  },
+  {
+   "file": "invalid/missing_ref_connection_from.rwproj",
+   "rule": "missing reference",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.connections[0].from"
+   ]
+  },
+  {
+   "file": "invalid/missing_ref_graph_output.rwproj",
+   "rule": "missing reference",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.output"
+   ]
+  },
+  {
+   "file": "invalid/connection_from_other_graph.rwproj",
+   "rule": "missing reference",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.connections[1].from",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[1]"
+   ]
+  },
+  {
+   "file": "invalid/clips_overlap.rwproj",
+   "rule": "overlapping clips",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[1].start",
+    "project.sequences[0].tracks[0].clips[1]",
+    "project.sequences[0].tracks[0].clips[0].duration"
+   ]
+  },
+  {
+   "file": "invalid/clips_unsorted.rwproj",
+   "rule": "unsorted clips",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[1].start",
+    "project.sequences[0].tracks[0].clips[1]",
+    "project.sequences[0].tracks[0].clips[2].start",
+    "project.sequences[0].tracks[0].clips[2]"
+   ]
+  },
+  {
+   "file": "invalid/clip_past_media_end.rwproj",
+   "rule": "clip past media end",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[2].source_in",
+    "project.sequences[0].tracks[0].clips[2].duration",
+    "project.sequences[0].tracks[0].clips[2]"
+   ]
+  },
+  {
+   "file": "invalid/clip_negative_start.rwproj",
+   "rule": "start >= 0",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[1].clips[0].start"
+   ]
+  },
+  {
+   "file": "invalid/clip_negative_source_in.rwproj",
+   "rule": "source_in >= 0",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[1].clips[0].source_in"
+   ]
+  },
+  {
+   "file": "invalid/clip_zero_duration.rwproj",
+   "rule": "duration > 0",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[1].clips[0].duration"
+   ]
+  },
+  {
+   "file": "invalid/transition_not_at_cut.rwproj",
+   "rule": "bad transition",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].transitions[0].to_clip",
+    "project.sequences[0].tracks[0].transitions[0].from_clip",
+    "project.sequences[0].tracks[0].transitions[0]",
+    "project.sequences[0].tracks[0].clips[1].start"
+   ]
+  },
+  {
+   "file": "invalid/transition_too_long.rwproj",
+   "rule": "bad transition",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].transitions[0].duration"
+   ]
+  },
+  {
+   "file": "invalid/transition_zero_duration.rwproj",
+   "rule": "bad transition",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].transitions[0].duration"
+   ]
+  },
+  {
+   "file": "invalid/transition_other_track.rwproj",
+   "rule": "bad transition",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].transitions[0].to_clip",
+    "project.sequences[0].tracks[0].transitions[0]"
+   ]
+  },
+  {
+   "file": "invalid/transition_two_on_one_cut.rwproj",
+   "rule": "bad transition",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].transitions[1]",
+    "project.sequences[0].tracks[0].transitions[1].from_clip",
+    "project.sequences[0].tracks[0].transitions[1].to_clip",
+    "project.sequences[0].tracks[0].transitions[0]"
+   ]
+  },
+  {
+   "file": "invalid/transitions_unsorted.rwproj",
+   "rule": "bad transition",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].transitions[0]",
+    "project.sequences[0].tracks[0].transitions[1]",
+    "project.sequences[0].tracks[0].transitions[0].from_clip",
+    "project.sequences[0].tracks[0].transitions[1].from_clip"
+   ]
+  },
+  {
+   "file": "invalid/connection_cycle.rwproj",
+   "rule": "connection cycle",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.connections",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[0]",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[0].from",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[0].to",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[1]",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[1].from",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[1].to",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[2]",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[2].from",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[2].to",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[3]",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[3].from",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[3].to"
+   ]
+  },
+  {
+   "file": "invalid/connection_self_loop.rwproj",
+   "rule": "connection cycle",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.connections",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[0]",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[0].from",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[0].to"
+   ]
+  },
+  {
+   "file": "invalid/connection_duplicate_input.rwproj",
+   "rule": "one connection per (to, input)",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.connections[3]",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[3].input",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[2]",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[2].input"
+   ]
+  },
+  {
+   "file": "invalid/connections_unsorted.rwproj",
+   "rule": "connections sorted",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.connections[0]",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[1]",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[0].to",
+    "project.sequences[0].tracks[0].clips[0].graph.connections[1].to"
+   ]
+  },
+  {
+   "file": "invalid/connection_negative_input.rwproj",
+   "rule": "input >= 0",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.connections[0].input"
+   ]
+  },
+  {
+   "file": "invalid/keys_unsorted.rwproj",
+   "rule": "unsorted keys",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[0].time",
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[1].time",
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[0]",
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[1]"
+   ]
+  },
+  {
+   "file": "invalid/keys_same_time.rwproj",
+   "rule": "unsorted keys",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[1].time",
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[1]",
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[0].time"
+   ]
+  },
+  {
+   "file": "invalid/bezier_out_x_above_one.rwproj",
+   "rule": "Bezier out_x/in_x in [0, 1]",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[1].handles[0]"
+   ]
+  },
+  {
+   "file": "invalid/bezier_in_x_below_zero.rwproj",
+   "rule": "Bezier out_x/in_x in [0, 1]",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].tracks[0].clips[0].graph.nodes[0].params.gamma.curve.keys[1].handles[2]"
+   ]
+  },
+  {
+   "file": "invalid/settings_frame_rate_zero.rwproj",
+   "rule": "rational > 0",
+   "error": "Invalid",
+   "paths": [
+    "project.settings.frame_rate"
+   ]
+  },
+  {
+   "file": "invalid/settings_width_zero.rwproj",
+   "rule": "integer > 0",
+   "error": "Invalid",
+   "paths": [
+    "project.settings.width"
+   ]
+  },
+  {
+   "file": "invalid/settings_sample_rate_negative.rwproj",
+   "rule": "integer > 0",
+   "error": "Invalid",
+   "paths": [
+    "project.settings.sample_rate"
+   ]
+  },
+  {
+   "file": "invalid/sequence_height_zero.rwproj",
+   "rule": "integer > 0",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].height"
+   ]
+  },
+  {
+   "file": "invalid/sequence_frame_rate_negative.rwproj",
+   "rule": "rational > 0",
+   "error": "Invalid",
+   "paths": [
+    "project.sequences[0].frame_rate"
+   ]
+  },
+  {
+   "file": "invalid/media_frame_rate_negative.rwproj",
+   "rule": "rational > 0",
+   "error": "Invalid",
+   "paths": [
+    "project.media[0].frame_rate"
+   ]
+  }
+ ],
+ "versions": [
+  {
+   "file": "versions/schema_version_2.rwproj",
+   "error": "NewerVersion",
+   "found": 2,
+   "newest": 1
+  },
+  {
+   "file": "versions/schema_version_3.rwproj",
+   "error": "NewerVersion",
+   "found": 3,
+   "newest": 1
+  },
+  {
+   "file": "versions/schema_version_999.rwproj",
+   "error": "NewerVersion",
+   "found": 999,
+   "newest": 1
+  },
+  {
+   "file": "versions/schema_version_18446744073709551615.rwproj",
+   "error": "NewerVersion",
+   "found": 18446744073709551615,
+   "newest": 1
+  },
+  {
+   "file": "versions/schema_version_2_with_unknown_content.rwproj",
+   "error": "NewerVersion",
+   "found": 2,
+   "newest": 1
+  },
+  {
+   "file": "versions/schema_version_0.rwproj",
+   "error": "UnsupportedVersion",
+   "found": 0
+  },
+  {
+   "file": "versions/not_a_project_empty_object.rwproj",
+   "error": "NotAProject"
+  },
+  {
+   "file": "versions/not_a_project_array.rwproj",
+   "error": "NotAProject"
+  },
+  {
+   "file": "versions/not_a_project_number.rwproj",
+   "error": "NotAProject"
+  },
+  {
+   "file": "versions/not_a_project_string.rwproj",
+   "error": "NotAProject"
+  },
+  {
+   "file": "versions/not_a_project_null.rwproj",
+   "error": "NotAProject"
+  },
+  {
+   "file": "versions/not_a_project_wrong_format.rwproj",
+   "error": "NotAProject"
+  },
+  {
+   "file": "versions/not_a_project_format_case.rwproj",
+   "error": "NotAProject"
+  },
+  {
+   "file": "versions/not_a_project_format_number.rwproj",
+   "error": "NotAProject"
+  },
+  {
+   "file": "versions/not_a_project_format_missing.rwproj",
+   "error": "NotAProject"
+  }
+ ],
+ "api_values": {
+  "reals": [
+   "0.1",
+   "1e-07",
+   "1e+16",
+   "1e+300",
+   "5e-324",
+   "-0.0",
+   "0.0",
+   "123456789.0",
+   "1.0",
+   "-1.5",
+   "1000000000000000.0",
+   "1e-05",
+   "0.0001",
+   "1e+22",
+   "1e+21",
+   "1.7976931348623157e+308",
+   "2.2250738585072014e-308",
+   "0.30000000000000004",
+   "-2.5e-310",
+   "9007199254740992.0",
+   "100.0",
+   "1234567890123456.8"
+  ],
+  "texts": [
+   "",
+   "plain",
+   "Café ✂ «déjà vu» 日本語 עברית",
+   "🎬🎞️👩🏽‍💻 🇯🇵",
+   "quote \" and backslash \\ and slash /",
+   "controls: \u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f",
+   "esc \u001b[0m bell \u0007 nul \u0000 del ",
+   "line\nbreak\r\ntab\tform\fback\b",
+   "separators     nbsp   bom ﻿",
+   "astral 𝄞 𐐷 and BMP high ￿ �"
+  ]
+ }
+}

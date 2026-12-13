@@ -1,0 +1,339 @@
+{
+  "format": "reelwright-project",
+  "schema_version": 1,
+  "next_id": 6,
+  "project": {
+    "name": "reals",
+    "settings": {
+      "frame_rate": "24",
+      "width": 16,
+      "height": 16,
+      "sample_rate": 48000,
+      "working_color_space": "a",
+      "output_color_space": "b"
+    },
+    "media": [
+      {
+        "id": 1,
+        "name": "m",
+        "path": "m",
+        "duration": "10",
+        "frame_rate": "24",
+        "color_space": null
+      }
+    ],
+    "sequences": [
+      {
+        "id": 4,
+        "name": "s",
+        "frame_rate": "24",
+        "width": 16,
+        "height": 16,
+        "tracks": [
+          {
+            "id": 5,
+            "kind": "video",
+            "name": "v",
+            "muted": false,
+            "solo": false,
+            "locked": false,
+            "clips": [
+              {
+                "id": 3,
+                "media": 1,
+                "start": "0",
+                "source_in": "0",
+                "duration": "10",
+                "gain_db": {
+                  "type": "float",
+                  "value": -0.0
+                },
+                "graph": {
+                  "nodes": [
+                    {
+                      "id": 2,
+                      "kind": "test.reals@1",
+                      "enabled": true,
+                      "params": {
+                        "curve": {
+                          "type": "float",
+                          "curve": {
+                            "default": -0.0,
+                            "keys": [
+                              {
+                                "time": "-3/7",
+                                "value": 0.1,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "-2/7",
+                                "value": 1e-07,
+                                "interpolation": "hold"
+                              },
+                              {
+                                "time": "-1/7",
+                                "value": 1e+16,
+                                "interpolation": "bezier",
+                                "handles": [
+                                  1e-07,
+                                  -1e+16,
+                                  0.9999999,
+                                  1e+300
+                                ]
+                              },
+                              {
+                                "time": "0",
+                                "value": 1e+300,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "1/7",
+                                "value": 5e-324,
+                                "interpolation": "hold"
+                              },
+                              {
+                                "time": "2/7",
+                                "value": -0.0,
+                                "interpolation": "bezier",
+                                "handles": [
+                                  0.30000000000000004,
+                                  0.0,
+                                  0.7,
+                                  1e+300
+                                ]
+                              },
+                              {
+                                "time": "3/7",
+                                "value": 0.0,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "4/7",
+                                "value": 123456789.0,
+                                "interpolation": "hold"
+                              },
+                              {
+                                "time": "5/7",
+                                "value": 1.0,
+                                "interpolation": "bezier",
+                                "handles": [
+                                  1e-07,
+                                  -1.0,
+                                  0.9999999,
+                                  1e+300
+                                ]
+                              },
+                              {
+                                "time": "6/7",
+                                "value": -1.5,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "1",
+                                "value": 1000000000000000.0,
+                                "interpolation": "hold"
+                              },
+                              {
+                                "time": "8/7",
+                                "value": 1e-05,
+                                "interpolation": "bezier",
+                                "handles": [
+                                  0.30000000000000004,
+                                  -1e-05,
+                                  0.7,
+                                  1e+300
+                                ]
+                              },
+                              {
+                                "time": "9/7",
+                                "value": 0.0001,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "10/7",
+                                "value": 1e+22,
+                                "interpolation": "hold"
+                              },
+                              {
+                                "time": "11/7",
+                                "value": 1e+21,
+                                "interpolation": "bezier",
+                                "handles": [
+                                  1e-07,
+                                  -1e+21,
+                                  0.9999999,
+                                  1e+300
+                                ]
+                              },
+                              {
+                                "time": "12/7",
+                                "value": 1.7976931348623157e+308,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "13/7",
+                                "value": 2.2250738585072014e-308,
+                                "interpolation": "hold"
+                              },
+                              {
+                                "time": "2",
+                                "value": 0.30000000000000004,
+                                "interpolation": "bezier",
+                                "handles": [
+                                  0.30000000000000004,
+                                  -0.30000000000000004,
+                                  0.7,
+                                  1e+300
+                                ]
+                              },
+                              {
+                                "time": "15/7",
+                                "value": -2.5e-310,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "16/7",
+                                "value": 9007199254740992.0,
+                                "interpolation": "hold"
+                              },
+                              {
+                                "time": "17/7",
+                                "value": 100.0,
+                                "interpolation": "bezier",
+                                "handles": [
+                                  1e-07,
+                                  -100.0,
+                                  0.9999999,
+                                  1e+300
+                                ]
+                              },
+                              {
+                                "time": "18/7",
+                                "value": 1234567890123456.8,
+                                "interpolation": "linear"
+                              }
+                            ]
+                          }
+                        },
+                        "one_key": {
+                          "type": "float",
+                          "curve": {
+                            "default": 1e+16,
+                            "keys": [
+                              {
+                                "time": "0",
+                                "value": 5e-324,
+                                "interpolation": "bezier",
+                                "handles": [
+                                  0.0,
+                                  -0.0,
+                                  1.0,
+                                  -1e+300
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "r00": {
+                          "type": "float",
+                          "value": 0.1
+                        },
+                        "r01": {
+                          "type": "float",
+                          "value": 1e-07
+                        },
+                        "r02": {
+                          "type": "float",
+                          "value": 1e+16
+                        },
+                        "r03": {
+                          "type": "float",
+                          "value": 1e+300
+                        },
+                        "r04": {
+                          "type": "float",
+                          "value": 5e-324
+                        },
+                        "r05": {
+                          "type": "float",
+                          "value": -0.0
+                        },
+                        "r06": {
+                          "type": "float",
+                          "value": 0.0
+                        },
+                        "r07": {
+                          "type": "float",
+                          "value": 123456789.0
+                        },
+                        "r08": {
+                          "type": "float",
+                          "value": 1.0
+                        },
+                        "r09": {
+                          "type": "float",
+                          "value": -1.5
+                        },
+                        "r10": {
+                          "type": "float",
+                          "value": 1000000000000000.0
+                        },
+                        "r11": {
+                          "type": "float",
+                          "value": 1e-05
+                        },
+                        "r12": {
+                          "type": "float",
+                          "value": 0.0001
+                        },
+                        "r13": {
+                          "type": "float",
+                          "value": 1e+22
+                        },
+                        "r14": {
+                          "type": "float",
+                          "value": 1e+21
+                        },
+                        "r15": {
+                          "type": "float",
+                          "value": 1.7976931348623157e+308
+                        },
+                        "r16": {
+                          "type": "float",
+                          "value": 2.2250738585072014e-308
+                        },
+                        "r17": {
+                          "type": "float",
+                          "value": 0.30000000000000004
+                        },
+                        "r18": {
+                          "type": "float",
+                          "value": -2.5e-310
+                        },
+                        "r19": {
+                          "type": "float",
+                          "value": 9007199254740992.0
+                        },
+                        "r20": {
+                          "type": "float",
+                          "value": 100.0
+                        },
+                        "r21": {
+                          "type": "float",
+                          "value": 1234567890123456.8
+                        }
+                      }
+                    }
+                  ],
+                  "connections": [],
+                  "output": 2
+                }
+              }
+            ],
+            "transitions": []
+          }
+        ]
+      }
+    ]
+  }
+}

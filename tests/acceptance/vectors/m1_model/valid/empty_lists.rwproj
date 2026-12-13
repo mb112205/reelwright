@@ -1,0 +1,105 @@
+{
+  "format": "reelwright-project",
+  "schema_version": 1,
+  "next_id": 9,
+  "project": {
+    "name": "Empty lists",
+    "settings": {
+      "frame_rate": "30",
+      "width": 640,
+      "height": 480,
+      "sample_rate": 44100,
+      "working_color_space": "",
+      "output_color_space": ""
+    },
+    "media": [
+      {
+        "id": 1,
+        "name": "clip.mov",
+        "path": "/tmp/clip.mov",
+        "duration": "10",
+        "frame_rate": "24",
+        "color_space": null
+      }
+    ],
+    "sequences": [
+      {
+        "id": 2,
+        "name": "No tracks",
+        "frame_rate": "24",
+        "width": 1280,
+        "height": 720,
+        "tracks": []
+      },
+      {
+        "id": 6,
+        "name": "Empty track",
+        "frame_rate": "25",
+        "width": 1,
+        "height": 1,
+        "tracks": [
+          {
+            "id": 3,
+            "kind": "video",
+            "name": "V1",
+            "muted": false,
+            "solo": false,
+            "locked": false,
+            "clips": [],
+            "transitions": []
+          },
+          {
+            "id": 5,
+            "kind": "audio",
+            "name": "A1",
+            "muted": false,
+            "solo": false,
+            "locked": false,
+            "clips": [
+              {
+                "id": 4,
+                "media": 1,
+                "start": "0",
+                "source_in": "0",
+                "duration": "1",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [],
+                  "connections": [],
+                  "output": null
+                }
+              },
+              {
+                "id": 8,
+                "media": 1,
+                "start": "1",
+                "source_in": "0",
+                "duration": "1",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [
+                    {
+                      "id": 7,
+                      "kind": "core.noop@1",
+                      "enabled": true,
+                      "params": {}
+                    }
+                  ],
+                  "connections": [],
+                  "output": null
+                }
+              }
+            ],
+            "transitions": []
+          }
+        ]
+      }
+    ]
+  }
+}

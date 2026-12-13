@@ -1,0 +1,225 @@
+{
+  "format": "reelwright-project",
+  "schema_version": 1,
+  "next_id": 14,
+  "project": {
+    "name": "broken",
+    "settings": {
+      "frame_rate": "24",
+      "width": 1920,
+      "height": 1080,
+      "sample_rate": 48000,
+      "working_color_space": "ACEScg",
+      "output_color_space": "Rec.709"
+    },
+    "media": [
+      {
+        "id": 1,
+        "name": "a.mov",
+        "path": "/a.mov",
+        "duration": "10",
+        "frame_rate": "24",
+        "color_space": null
+      },
+      {
+        "id": 2,
+        "name": "b.mov",
+        "path": "/b.mov",
+        "duration": "20",
+        "frame_rate": "24",
+        "color_space": "Rec.709"
+      }
+    ],
+    "sequences": [
+      {
+        "id": 3,
+        "name": "S",
+        "frame_rate": "24",
+        "width": 1920,
+        "height": 1080,
+        "tracks": [
+          {
+            "id": 4,
+            "kind": "video",
+            "name": "V1",
+            "muted": false,
+            "solo": false,
+            "locked": false,
+            "clips": [
+              {
+                "id": 5,
+                "media": 1,
+                "start": "0",
+                "source_in": "0",
+                "duration": "2",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [
+                    {
+                      "id": 9,
+                      "kind": "core.primaries@1",
+                      "enabled": true,
+                      "params": {
+                        "amount": {
+                          "type": "float",
+                          "value": 0.5
+                        },
+                        "gamma": {
+                          "type": "float",
+                          "curve": {
+                            "default": 1.0,
+                            "keys": [
+                              {
+                                "time": "0",
+                                "value": 1.0,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "1",
+                                "value": 2.0,
+                                "interpolation": "bezier",
+                                "handles": [
+                                  0.25,
+                                  0.1,
+                                  0.25,
+                                  1.0
+                                ]
+                              },
+                              {
+                                "time": "2",
+                                "value": 0.5,
+                                "interpolation": "hold"
+                              }
+                            ]
+                          }
+                        },
+                        "invert": {
+                          "type": "bool",
+                          "value": false
+                        },
+                        "label": {
+                          "type": "text",
+                          "value": "x"
+                        }
+                      }
+                    },
+                    {
+                      "id": 10,
+                      "kind": "core.blur@1",
+                      "enabled": true,
+                      "params": {
+                        "radius": {
+                          "type": "float",
+                          "value": 2.0
+                        },
+                        "steps": {
+                          "type": "int",
+                          "value": 3
+                        }
+                      }
+                    },
+                    {
+                      "id": 11,
+                      "kind": "core.mix@1",
+                      "enabled": true,
+                      "params": {}
+                    }
+                  ],
+                  "connections": [
+                    {
+                      "from": 9,
+                      "to": 10,
+                      "input": 0
+                    },
+                    {
+                      "from": 10,
+                      "to": 11,
+                      "input": 0
+                    },
+                    {
+                      "from": 9,
+                      "to": 11,
+                      "input": 1
+                    }
+                  ],
+                  "output": 11
+                }
+              },
+              {
+                "id": 6,
+                "media": 1,
+                "start": "2",
+                "source_in": "2",
+                "duration": "3",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [],
+                  "connections": [],
+                  "output": null
+                }
+              },
+              {
+                "id": 7,
+                "media": 2,
+                "start": "6",
+                "source_in": "0",
+                "duration": "1",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [],
+                  "connections": [],
+                  "output": null
+                }
+              }
+            ],
+            "transitions": [
+              {
+                "id": 8,
+                "kind": "dissolve",
+                "from_clip": 5,
+                "to_clip": 6,
+                "duration": "5/2"
+              }
+            ]
+          },
+          {
+            "id": 12,
+            "kind": "audio",
+            "name": "A1",
+            "muted": false,
+            "solo": false,
+            "locked": false,
+            "clips": [
+              {
+                "id": 13,
+                "media": 2,
+                "start": "0",
+                "source_in": "0",
+                "duration": "5",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [],
+                  "connections": [],
+                  "output": null
+                }
+              }
+            ],
+            "transitions": []
+          }
+        ]
+      }
+    ]
+  }
+}

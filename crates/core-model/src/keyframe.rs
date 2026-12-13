@@ -43,6 +43,11 @@ impl Curve {
         }
     }
 
+    /// The value when the curve has no keys.
+    pub fn default_value(&self) -> f64 {
+        self.default
+    }
+
     /// Add a key, replacing any key at the same time.
     pub fn set(&mut self, key: Keyframe) {
         match self.keys.binary_search_by(|k| k.time.cmp(&key.time)) {
