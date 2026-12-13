@@ -32,9 +32,13 @@ jobs:
         with:
           fetch-depth: 0
       - name: Every commit is signed off
+        env:
+          BASE: origin/${{ github.base_ref }}
+          # The PR's own head, not the temporary merge commit GitHub checks out.
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           missing=0
-          for sha in $(git rev-list "origin/${{ github.base_ref }}..HEAD"); do
+          for sha in $(git rev-list --no-merges "$BASE..$HEAD_SHA"); do
             if ! git log -1 --format=%B "$sha" | grep -q '^Signed-off-by: '; then
               echo "Missing Signed-off-by: $(git log -1 --format='%h %s' "$sha")"
               missing=1

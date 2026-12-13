@@ -1,0 +1,1 @@
+ffmpeg -y -hide_banner -loglevel error -f lavfi -i testsrc2=size=3840x2160:rate=24,format=yuv422p10le,noise=alls=12:allf=t:all_seed=42 -frames:v 96 -c:v prores_ks -profile:v 3 -vendor apl0 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv prores422hq_2160p24_noise.mov

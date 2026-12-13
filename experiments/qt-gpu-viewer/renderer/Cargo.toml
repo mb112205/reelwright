@@ -1,0 +1,23 @@
+[package]
+name = "viewer-renderer"
+description = "M0-EXP-003: wgpu renderer exposed to a Qt Quick viewer item through a C ABI."
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+# Standalone: experiments are never part of the main workspace.
+[workspace]
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+# MIT OR Apache-2.0 / MIT.
+wgpu = "31.0.1"
+pollster = "0.4"
+objc2 = "0.6.5"
+objc2-metal = "0.3.2"
+
+[profile.release]
+debug = false

@@ -1,0 +1,21 @@
+[package]
+name = "mcp-round-trip-server"
+description = "M0-EXP-004: MCP server that applies a command and renders a frame with wgpu."
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+# Standalone: experiments are never part of the main workspace.
+[workspace]
+
+[dependencies]
+base64 = "0.23.1"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+pollster = "1.0.3"
+rmcp = { version = "3.13.0", features = ["server", "transport-io", "macros"] }
+schemars = "1.2.3"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "io-std", "sync"] }
+wgpu = "31.0.1"
