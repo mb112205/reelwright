@@ -7,5 +7,14 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
+[dependencies]
+reelwright-core-model = { path = "../core-model" }
+# MIT OR Apache-2.0
+serde = { version = "1.0.230", features = ["derive"] }
+# MIT OR Apache-2.0
+serde_json = "1.0.157"
+# MIT
+schemars = "1.2.3"
+
 [lints]
 workspace = true

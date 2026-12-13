@@ -32,6 +32,7 @@ Key order is the order listed below. The one exception is a node's `params` obje
 | `schema_version` | integer, `1` for this page |
 | `next_id` | integer greater than every ID in the file; the next ID to hand out |
 | `project` | the project object |
+| `history` | optional: the undo history (below). Omitted when it has no entries, so a project without history saves exactly as before |
 
 **IDs** are positive integers, unique across the whole file, whatever kind of object they name. An ID is never reused, even after its object is deleted; `next_id` only grows.
 
@@ -70,6 +71,18 @@ A clip must fit in its media: `source_in + duration ≤ media.duration`. Clips o
 | text | `{"type": "text", "value": <text>}` |
 
 **key**: `time` (rational, seconds from the clip's start; may be negative or past the end), `value` (real), `interpolation` (`"linear"`, `"hold"` or `"bezier"`), and for `"bezier"` only, `handles`: `[out_x, out_y, in_x, in_y]` (reals; `out_x` and `in_x` in [0, 1]). Keys are sorted by `time` with no two at the same time. Interpolation follows M1-TIME-014 and M1-TIME-015.
+
+## History
+
+The undo history persists with the project. Each entry is one command or one transaction.
+
+**history**: `position` (integer: how many entries are applied; entries at and after `position` can be redone), `entries` (list, oldest first).
+
+**entry**: `label` (text, such as `"track.add"` or a transaction's label), `author` (`"user"`, `"script"` or `"ai"`), `forward` (patch from the state before the entry to the state after it), `backward` (patch from after to before).
+
+**patch**: a list of [JSON Patch (RFC 6902)](https://www.rfc-editor.org/rfc/rfc6902) operations `{"op": "add" | "remove" | "replace", "path": <JSON Pointer>, "value": <JSON>}`; `remove` has no `value`. Paths point into the file's top-level object, such as `/project/sequences/0/tracks/1`. Patches never touch `/next_id` or `/history`: undo does not roll back `next_id`, so an ID is never handed out twice. JSON objects inside a patch `value` are written with their keys sorted by Unicode code point.
+
+`position` is at most the number of entries, and is 0 when there are none. When `history` is present it has at least one entry.
 
 ## Loading
 
