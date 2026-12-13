@@ -1,0 +1,64 @@
+{
+  "format": "reelwright-project",
+  "schema_version": 1,
+  "next_id": 5,
+  "project": {
+    "name": "template",
+    "settings": {
+      "frame_rate": "24",
+      "width": 2,
+      "height": 2,
+      "sample_rate": 48000,
+      "working_color_space": "x",
+      "output_color_space": "y"
+    },
+    "media": [
+      {
+        "id": 1,
+        "name": "t",
+        "path": "t",
+        "duration": "1",
+        "frame_rate": "24",
+        "color_space": null
+      }
+    ],
+    "sequences": [
+      {
+        "id": 2,
+        "name": "t",
+        "frame_rate": "24",
+        "width": 2,
+        "height": 2,
+        "tracks": [
+          {
+            "id": 3,
+            "kind": "video",
+            "name": "t",
+            "muted": false,
+            "solo": false,
+            "locked": false,
+            "clips": [
+              {
+                "id": 4,
+                "media": 1,
+                "start": "0",
+                "source_in": "0",
+                "duration": "1",
+                "gain_db": {
+                  "type": "float",
+                  "value": -3.5
+                },
+                "graph": {
+                  "nodes": [],
+                  "connections": [],
+                  "output": null
+                }
+              }
+            ],
+            "transitions": []
+          }
+        ]
+      }
+    ]
+  }
+}

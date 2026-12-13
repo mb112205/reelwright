@@ -1,0 +1,136 @@
+{
+  "format": "reelwright-project",
+  "schema_version": 1,
+  "next_id": 7,
+  "project": {
+    "name": "rationals",
+    "settings": {
+      "frame_rate": "1/9223372036854775807",
+      "width": 2,
+      "height": 2,
+      "sample_rate": 1,
+      "working_color_space": "x",
+      "output_color_space": "y"
+    },
+    "media": [
+      {
+        "id": 1,
+        "name": "big",
+        "path": "big",
+        "duration": "9223372036854775807",
+        "frame_rate": "9223372036854775807/9223372036854775806",
+        "color_space": null
+      }
+    ],
+    "sequences": [
+      {
+        "id": 5,
+        "name": "s",
+        "frame_rate": "1317624576693539401/143",
+        "width": 1,
+        "height": 1,
+        "tracks": [
+          {
+            "id": 6,
+            "kind": "video",
+            "name": "v",
+            "muted": false,
+            "solo": false,
+            "locked": false,
+            "clips": [
+              {
+                "id": 3,
+                "media": 1,
+                "start": "0",
+                "source_in": "9223372036854775797",
+                "duration": "5",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [
+                    {
+                      "id": 2,
+                      "kind": "test.rationals@1",
+                      "enabled": true,
+                      "params": {
+                        "k": {
+                          "type": "float",
+                          "curve": {
+                            "default": 0.0,
+                            "keys": [
+                              {
+                                "time": "-9223372036854775808/3",
+                                "value": 1.0,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "-9223372036854775808/9223372036854775807",
+                                "value": 2.0,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "-1/9223372036854775807",
+                                "value": 3.0,
+                                "interpolation": "hold"
+                              },
+                              {
+                                "time": "0",
+                                "value": 4.0,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "1/9223372036854775807",
+                                "value": 5.0,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "9223372036854775806/9223372036854775807",
+                                "value": 6.0,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "9223372036854775807/2",
+                                "value": 7.0,
+                                "interpolation": "linear"
+                              },
+                              {
+                                "time": "9223372036854775807",
+                                "value": 8.0,
+                                "interpolation": "linear"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "connections": [],
+                  "output": 2
+                }
+              },
+              {
+                "id": 4,
+                "media": 1,
+                "start": "5",
+                "source_in": "1/9223372036854775807",
+                "duration": "9223372036854775805/2",
+                "gain_db": {
+                  "type": "float",
+                  "value": 0.0
+                },
+                "graph": {
+                  "nodes": [],
+                  "connections": [],
+                  "output": null
+                }
+              }
+            ],
+            "transitions": []
+          }
+        ]
+      }
+    ]
+  }
+}

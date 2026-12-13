@@ -1,0 +1,18 @@
+{
+  "format": "reelwright-project",
+  "schema_version": 1,
+  "next_id": 1,
+  "project": {
+    "name": "Untitled",
+    "settings": {
+      "frame_rate": "24000/1001",
+      "width": 1920,
+      "height": 1080,
+      "sample_rate": 48000,
+      "working_color_space": "ACEScg",
+      "output_color_space": "Rec.1886 Rec.709 - Display"
+    },
+    "media": [],
+    "sequences": []
+  }
+}
